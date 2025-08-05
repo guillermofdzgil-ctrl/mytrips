@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nuestros Viajes</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .viajes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1rem;
+      padding: 1rem;
+    }
+
+    .card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .card-content {
+      padding: 1rem;
+    }
+
+    #map {
+      height: 400px;
+      width: 100%;
+      margin-top: 1rem;
+    }
+  </style>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+</head>
+<body>
+
+<header>
+  <h1>🌍 Nuestros Viajes</h1>
+  <p>Descubre los lugares que hemos visitado</p>
+</header>
+
+<section class="viajes">
+  <div class="card" id="riasbaixas">
+    <img src="https://source.unsplash.com/600x400/?galicia,beach" alt="Rías Baixas">
+    <div class="card-content">
+      <h3>Rías Baixas, España</h3>
+      <p>Playas paradisíacas, marisco y pueblos encantadores de Galicia.</p>
+    </div>
+  </div>
+
+  <div class="card" id="colombia">
+    <img src="https://source.unsplash.com/600x400/?colombia" alt="Colombia">
+    <div class="card-content">
+      <h3>Colombia</h3>
+      <p>Un país lleno de color, naturaleza, historia y cultura vibrante.</p>
+    </div>
+  </div>
+
+  <div class="card" id="srilanka">
+    <img src="https://source.unsplash.com/600x400/?sri-lanka" alt="Sri Lanka">
+    <div class="card-content">
+      <h3>Sri Lanka</h3>
+      <p>Templos, playas exóticas y paisajes verdes que enamoran.</p>
+    </div>
+  </div>
+
+  <div class="card" id="madrid">
+    <img src="https://source.unsplash.com/600x400/?madrid" alt="Madrid">
+    <div class="card-content">
+      <h3>Madrid, España</h3>
+      <p>La capital española, llena de vida, arte y gastronomía.</p>
+    </div>
+  </div>
+
+  <div class="card" id="barcelona">
+    <img src="https://source.unsplash.com/600x400/?barcelona" alt="Barcelona">
+    <div class="card-content">
+      <h3>Barcelona, España</h3>
+      <p>Gaudí, el Mediterráneo y una vibrante vida urbana.</p>
+    </div>
+  </div>
+</section>
+
+<div id="map"></div>
+
+<footer>
+  <p>© 2025 Nuestros Viajes - Todos los derechos reservados</p>
+</footer>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script>
+  var map = L.map('map').setView([20, 0], 2);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '&copy; OpenStreetMap contributors'
+  }).addTo(map);
+
+  var viajes = [
+    { nombre: "Rías Baixas, España", coords: [42.5, -8.8], id: "riasbaixas", link: "riasbaixas.html" },
+    { nombre: "Colombia", coords: [4.5709, -74.2973], id: "colombia", link: "colombia.html" },
+    { nombre: "Sri Lanka", coords: [7.8731, 80.7718], id: "srilanka", link: "srilanka.html" },
+    { nombre: "Madrid, España", coords: [40.4168, -3.7038], id: "madrid", link: "madrid.html" },
+    { nombre: "Barcelona, España", coords: [41.3851, 2.1734], id: "barcelona", link: "barcelona.html" }
+  ];
+
+  viajes.forEach(viaje => {
+    L.marker(viaje.coords)
+      .addTo(map)
+      .bindPopup(`<b>${viaje.nombre}</b><br><i>Haz clic para ver más</i>`)
+      .on("click", function() {
+        window.location.href = viaje.link;
+      });
+
+    var card = document.getElementById(viaje.id);
+    if (card) {
+      card.addEventListener("click", function() {
+        window.location.href = viaje.link;
+      });
+    }
+  });
+</script>
+
+</body>
+</html>
